@@ -1,4 +1,4 @@
-apt update
+apt update<p>
 apt upgrade
 apt install curl gnupg2 ca-certificates lsb-release
 echo "deb http://nginx.org/packages/ubuntu `lsb_release -cs` nginx" \
