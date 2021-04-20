@@ -1,4 +1,5 @@
-apt update<p>
+```bash
+apt update
 apt upgrade
 apt install curl gnupg2 ca-certificates lsb-release
 echo "deb http://nginx.org/packages/ubuntu `lsb_release -cs` nginx" \
@@ -14,13 +15,16 @@ apt update
 apt install nginx
 apt install certbot
 adduser rchain
+```
 
 vi /etc/nginx.conf
 add the line "include /etc/nginx/sites-enabled/*;" before the last brace '}'
 
+```bash
 cd /etc/nginx
 mkdir sites-enabled sites-available
 mv conf.d/default.conf sites-available
+```
 
 Create sites-available/demoapi.rhobot.net
 ```
@@ -160,6 +164,7 @@ server {
 #}
 ```
 
+```bash
 cd sites-enabled
 ln -s ../sites-available/demoapi.rhobot.net
 ln -s ../sites-available/demoadmin.rhobot.net
@@ -167,6 +172,9 @@ ln -s ../sites-available/demoadmin.rhobot.net
 apt install net-tools
 
 ifconfig
+```
+
+You should see something like this
 ```
 inet 74.91.21.202  netmask 255.255.255.248  broadcast 74.91.21.207
 ```
@@ -177,15 +185,18 @@ Add a DNS entry for demoapi to the "inet" address from above
 Add a DNS entry for demoadmin to the "inet" address from above
 Add a DNS entry for demo to the "inet" address from above
 
+```bash
 su - rchain -c "git clone http://github.com/rchain-community/liquid-democracy"
 su - rchain -c "mkdir ~/liquid-democracy/dist"
 certbot certonly -d demoapi.rhobot.net
    Select (1)
 certbot certonly -d demoadmin.rhobot.net
    Select (1)
+```
 
 wait until DNS updates (use dig to verify)
 
+```bash
 certbot --nginx
 
 service nginx start
@@ -196,9 +207,12 @@ apt install snapd
 snap install node --classic
 
 su - rchain
+```
 
 IMPORTANT!!!!
 follow instructions in https://docs.google.com/document/d/1V5k9tDjztEVDYiXJG1-Hpb0rNtVcV22GrsdXb0pDUx8/edit#heading=h.tzhor7ydmx13
 EXCEPT FOR "npm start" at the end.
 
+```bash
 npx webpack-dev-server --host demo.rhobot.net --port 8888
+```
